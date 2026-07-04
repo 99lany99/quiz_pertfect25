@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전화영어 플래시카드 퀴즈</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">vibe quiz</p>
+        <h1>전화영어 플래시카드</h1>
+        <p class="lead">
+          날짜별로 쌓인 오답을 카드처럼 넘기며 복습하는 안전한 Vanilla JS 퀴즈 앱입니다.
+        </p>
+      </div>
+      <button id="randomStartButton" class="primary-button" type="button">
+        랜덤 시작
+      </button>
+    </header>
+
+    <section id="dashboardView" class="view dashboard-panel" aria-label="날짜 선택 대시보드">
+      <div class="section-head">
+        <h2>날짜 선택</h2>
+        <p id="dashboardSummary" class="section-subtitle">불러오는 중...</p>
+      </div>
+      <div class="picker-shell">
+        <div class="picker-window" aria-hidden="true"></div>
+        <div id="dateGrid" class="picker-list" role="listbox" aria-label="날짜 목록"></div>
+      </div>
+      <div class="picker-footer">
+        <p id="dashboardMessage" class="message" role="status" aria-live="polite"></p>
+        <button id="dateStartButton" class="primary-button" type="button">선택한 날짜로 시작</button>
+      </div>
+
+      <div class="section-head section-head-spaced">
+        <h2>유형별 학습</h2>
+        <p id="typeSummary" class="section-subtitle">불러오는 중...</p>
+      </div>
+      <div id="typeGrid" class="date-grid type-grid" role="list"></div>
+    </section>
+
+    <section id="quizView" class="view quiz-panel hidden" aria-label="퀴즈 화면">
+      <div class="quiz-topbar">
+        <button id="backButton" class="ghost-button" type="button">메인으로</button>
+        <div class="quiz-meta">
+          <span id="modeLabel" class="mode-pill">날짜 퀴즈</span>
+          <span id="progressLabel" class="progress-text">0 / 0</span>
+        </div>
+      </div>
+
+      <div id="cardStage" class="card-stage" aria-live="polite">
+        <button id="quizCard" class="flashcard" type="button" aria-label="퀴즈 카드">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <p class="card-kicker">문제</p>
+              <p id="questionText" class="question-text">문제가 없습니다.</p>
+              <span class="card-hint">카드를 클릭하거나 정답 보기를 눌러주세요</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <p class="card-kicker">정답 및 피드백</p>
+              <p id="answerText" class="answer-text">-</p>
+              <p id="wrongText" class="wrong-text">-</p>
+              <p id="pointText" class="point-text">-</p>
+              <div class="tip-box">
+                <strong>💡TIP</strong>
+                <p id="reasonText">-</p>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button id="revealButton" class="primary-button" type="button">정답 보기</button>
+        <button id="nextButton" class="secondary-button" type="button" disabled>다음 문제</button>
+      </div>
+
+      <div id="finishPanel" class="finish-panel hidden" aria-live="polite">
+        <h2>수고하셨습니다!</h2>
+        <p>오늘의 퀴즈가 끝났습니다. 메인으로 돌아가서 다른 날짜도 확인해보세요.</p>
+        <div class="finish-actions">
+          <button id="shuffleRetryButton" class="shuffle-button" type="button">
+            <span class="shuffle-icon" aria-hidden="true">⟳</span>
+            <span>셔플로 다시 풀기</span>
+          </button>
+          <button id="returnButton" class="primary-button" type="button">메인 대시보드로</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
